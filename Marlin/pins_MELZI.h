@@ -27,3 +27,22 @@
 #define BOARD_NAME "Melzi"
 #define IS_MELZI
 #include "pins_SANGUINOLOLU_12.h"
+
+//
+// Raiscube R3 overrides
+//
+
+// SD card chip select
+#undef SDSS
+#define SDSS                29
+#undef LCD_SDSS
+
+// LCD12864 (ST7920) wiring
+#if ENABLED(ULTRA_LCD) && ENABLED(NEWPANEL) && ENABLED(U8GLIB_ST7920)
+  #undef LCD_PINS_RS
+  #undef LCD_PINS_ENABLE
+  #undef LCD_PINS_D4
+  #define LCD_PINS_RS       28 // CS
+  #define LCD_PINS_ENABLE   17 // SID (MOSI)
+  #define LCD_PINS_D4       30 // SCK (CLK)
+#endif
